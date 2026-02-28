@@ -1,0 +1,1597 @@
+
+i2c_oled_test.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .init:
+
+00000000 <InterruptVector>:
+   0:	4e80006f          	j	4e8 <handle_reset>
+   4:	00000000          	.word	0x00000000
+   8:	000005a6          	.word	0x000005a6
+   c:	0000055a          	.word	0x0000055a
+	...
+  30:	0000055a          	.word	0x0000055a
+  34:	00000000          	.word	0x00000000
+  38:	0000055a          	.word	0x0000055a
+  3c:	00000000          	.word	0x00000000
+  40:	0000055a          	.word	0x0000055a
+  44:	0000055a          	.word	0x0000055a
+  48:	0000055a          	.word	0x0000055a
+  4c:	0000055a          	.word	0x0000055a
+  50:	0000055a          	.word	0x0000055a
+  54:	0000055a          	.word	0x0000055a
+  58:	0000055a          	.word	0x0000055a
+  5c:	0000055a          	.word	0x0000055a
+  60:	0000055a          	.word	0x0000055a
+  64:	0000055a          	.word	0x0000055a
+  68:	0000055a          	.word	0x0000055a
+  6c:	0000055a          	.word	0x0000055a
+  70:	0000055a          	.word	0x0000055a
+  74:	0000055a          	.word	0x0000055a
+  78:	0000055a          	.word	0x0000055a
+  7c:	0000055a          	.word	0x0000055a
+  80:	0000055a          	.word	0x0000055a
+  84:	0000055a          	.word	0x0000055a
+  88:	0000055a          	.word	0x0000055a
+  8c:	0000055a          	.word	0x0000055a
+  90:	0000055a          	.word	0x0000055a
+  94:	0000055a          	.word	0x0000055a
+  98:	0000055a          	.word	0x0000055a
+  9c:	0000                	.insn	2, 0x
+	...
+
+Disassembly of section .text:
+
+000000a0 <__divsi3>:
+  a0:	02054e63          	bltz	a0,dc <__umodsi3+0x8>
+  a4:	0405c363          	bltz	a1,ea <__umodsi3+0x16>
+
+000000a8 <__hidden___udivsi3>:
+  a8:	862e                	mv	a2,a1
+  aa:	85aa                	mv	a1,a0
+  ac:	557d                	li	a0,-1
+  ae:	c215                	beqz	a2,d2 <__hidden___udivsi3+0x2a>
+  b0:	4685                	li	a3,1
+  b2:	00b67863          	bgeu	a2,a1,c2 <__hidden___udivsi3+0x1a>
+  b6:	00c05663          	blez	a2,c2 <__hidden___udivsi3+0x1a>
+  ba:	0606                	slli	a2,a2,0x1
+  bc:	0686                	slli	a3,a3,0x1
+  be:	feb66ce3          	bltu	a2,a1,b6 <__hidden___udivsi3+0xe>
+  c2:	4501                	li	a0,0
+  c4:	00c5e463          	bltu	a1,a2,cc <__hidden___udivsi3+0x24>
+  c8:	8d91                	sub	a1,a1,a2
+  ca:	8d55                	or	a0,a0,a3
+  cc:	8285                	srli	a3,a3,0x1
+  ce:	8205                	srli	a2,a2,0x1
+  d0:	faf5                	bnez	a3,c4 <__hidden___udivsi3+0x1c>
+  d2:	8082                	ret
+
+000000d4 <__umodsi3>:
+  d4:	8286                	mv	t0,ra
+  d6:	3fc9                	jal	a8 <__hidden___udivsi3>
+  d8:	852e                	mv	a0,a1
+  da:	8282                	jr	t0
+  dc:	40a00533          	neg	a0,a0
+  e0:	00b04763          	bgtz	a1,ee <__umodsi3+0x1a>
+  e4:	40b005b3          	neg	a1,a1
+  e8:	b7c1                	j	a8 <__hidden___udivsi3>
+  ea:	40b005b3          	neg	a1,a1
+  ee:	8286                	mv	t0,ra
+  f0:	3f65                	jal	a8 <__hidden___udivsi3>
+  f2:	40a00533          	neg	a0,a0
+  f6:	8282                	jr	t0
+
+000000f8 <__modsi3>:
+  f8:	8286                	mv	t0,ra
+  fa:	0005c763          	bltz	a1,108 <__modsi3+0x10>
+  fe:	00054963          	bltz	a0,110 <__modsi3+0x18>
+ 102:	375d                	jal	a8 <__hidden___udivsi3>
+ 104:	852e                	mv	a0,a1
+ 106:	8282                	jr	t0
+ 108:	40b005b3          	neg	a1,a1
+ 10c:	fe055be3          	bgez	a0,102 <__modsi3+0xa>
+ 110:	40a00533          	neg	a0,a0
+ 114:	3f51                	jal	a8 <__hidden___udivsi3>
+ 116:	40b00533          	neg	a0,a1
+ 11a:	8282                	jr	t0
+	...
+
+0000011e <mini_pad>:
+ 11e:	c699                	beqz	a3,12c <mini_pad+0xe>
+ 120:	4301                	li	t1,0
+ 122:	00b6d763          	bge	a3,a1,130 <mini_pad+0x12>
+ 126:	85b6                	mv	a1,a3
+ 128:	4305                	li	t1,1
+ 12a:	a019                	j	130 <mini_pad+0x12>
+ 12c:	4301                	li	t1,0
+ 12e:	86ae                	mv	a3,a1
+ 130:	8e8d                	sub	a3,a3,a1
+ 132:	87ba                	mv	a5,a4
+ 134:	00d703b3          	add	t2,a4,a3
+ 138:	40f382b3          	sub	t0,t2,a5
+ 13c:	04504663          	bgtz	t0,188 <mini_pad+0x6a>
+ 140:	0006d363          	bgez	a3,146 <mini_pad+0x28>
+ 144:	4681                	li	a3,0
+ 146:	96ba                	add	a3,a3,a4
+ 148:	4781                	li	a5,0
+ 14a:	40f58633          	sub	a2,a1,a5
+ 14e:	04c04163          	bgtz	a2,190 <mini_pad+0x72>
+ 152:	0005d363          	bgez	a1,158 <mini_pad+0x3a>
+ 156:	4581                	li	a1,0
+ 158:	95b6                	add	a1,a1,a3
+ 15a:	40e58533          	sub	a0,a1,a4
+ 15e:	02030463          	beqz	t1,186 <mini_pad+0x68>
+ 162:	02b77263          	bgeu	a4,a1,186 <mini_pad+0x68>
+ 166:	02a00793          	li	a5,42
+ 16a:	fef58fa3          	sb	a5,-1(a1)
+ 16e:	fff58693          	addi	a3,a1,-1
+ 172:	00d77a63          	bgeu	a4,a3,186 <mini_pad+0x68>
+ 176:	fef58f23          	sb	a5,-2(a1)
+ 17a:	ffe58693          	addi	a3,a1,-2
+ 17e:	00d77463          	bgeu	a4,a3,186 <mini_pad+0x68>
+ 182:	fef58ea3          	sb	a5,-3(a1)
+ 186:	8082                	ret
+ 188:	0785                	addi	a5,a5,1
+ 18a:	fec78fa3          	sb	a2,-1(a5)
+ 18e:	b76d                	j	138 <mini_pad+0x1a>
+ 190:	00f50633          	add	a2,a0,a5
+ 194:	00064283          	lbu	t0,0(a2)
+ 198:	00f68633          	add	a2,a3,a5
+ 19c:	0785                	addi	a5,a5,1
+ 19e:	00560023          	sb	t0,0(a2)
+ 1a2:	b765                	j	14a <mini_pad+0x2c>
+
+000001a4 <PrintHex>:
+ 1a4:	e00007b7          	lui	a5,0xe0000
+ 1a8:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 1ac:	4398                	lw	a4,0(a5)
+ 1ae:	08077713          	andi	a4,a4,128
+ 1b2:	ff6d                	bnez	a4,1ac <PrintHex+0x8>
+ 1b4:	78302737          	lui	a4,0x78302
+ 1b8:	08870713          	addi	a4,a4,136 # 78302088 <_eusrstack+0x58301888>
+ 1bc:	e00006b7          	lui	a3,0xe0000
+ 1c0:	c398                	sw	a4,0(a5)
+ 1c2:	0f468693          	addi	a3,a3,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 1c6:	4771                	li	a4,28
+ 1c8:	4325                	li	t1,9
+ 1ca:	55f1                	li	a1,-4
+ 1cc:	429c                	lw	a5,0(a3)
+ 1ce:	0807f793          	andi	a5,a5,128
+ 1d2:	ffed                	bnez	a5,1cc <PrintHex+0x28>
+ 1d4:	00e55633          	srl	a2,a0,a4
+ 1d8:	8a3d                	andi	a2,a2,15
+ 1da:	05700793          	li	a5,87
+ 1de:	00c36463          	bltu	t1,a2,1e6 <PrintHex+0x42>
+ 1e2:	03000793          	li	a5,48
+ 1e6:	97b2                	add	a5,a5,a2
+ 1e8:	07a2                	slli	a5,a5,0x8
+ 1ea:	0857e793          	ori	a5,a5,133
+ 1ee:	c29c                	sw	a5,0(a3)
+ 1f0:	1771                	addi	a4,a4,-4
+ 1f2:	fcb71de3          	bne	a4,a1,1cc <PrintHex+0x28>
+ 1f6:	8082                	ret
+
+000001f8 <DelaySysTick>:
+ 1f8:	e000f7b7          	lui	a5,0xe000f
+ 1fc:	479c                	lw	a5,8(a5)
+ 1fe:	e000f737          	lui	a4,0xe000f
+ 202:	953e                	add	a0,a0,a5
+ 204:	471c                	lw	a5,8(a4)
+ 206:	8f89                	sub	a5,a5,a0
+ 208:	fe07cee3          	bltz	a5,204 <DelaySysTick+0xc>
+ 20c:	8082                	ret
+
+0000020e <mini_itoa.part.0>:
+ 20e:	1101                	addi	sp,sp,-32
+ 210:	ce06                	sw	ra,28(sp)
+ 212:	cc22                	sw	s0,24(sp)
+ 214:	ca26                	sw	s1,20(sp)
+ 216:	c002                	sw	zero,0(sp)
+ 218:	832a                	mv	t1,a0
+ 21a:	00055763          	bgez	a0,228 <mini_itoa.part.0+0x1a>
+ 21e:	e689                	bnez	a3,228 <mini_itoa.part.0+0x1a>
+ 220:	4785                	li	a5,1
+ 222:	40a00333          	neg	t1,a0
+ 226:	c03e                	sw	a5,0(sp)
+ 228:	8a05                	andi	a2,a2,1
+ 22a:	06100413          	li	s0,97
+ 22e:	c219                	beqz	a2,234 <mini_itoa.part.0+0x26>
+ 230:	04100413          	li	s0,65
+ 234:	84ba                	mv	s1,a4
+ 236:	1459                	addi	s0,s0,-10
+ 238:	851a                	mv	a0,t1
+ 23a:	c83a                	sw	a4,16(sp)
+ 23c:	c21a                	sw	t1,4(sp)
+ 23e:	c62e                	sw	a1,12(sp)
+ 240:	c41a                	sw	t1,8(sp)
+ 242:	3d49                	jal	d4 <__umodsi3>
+ 244:	47a5                	li	a5,9
+ 246:	4322                	lw	t1,8(sp)
+ 248:	45b2                	lw	a1,12(sp)
+ 24a:	4742                	lw	a4,16(sp)
+ 24c:	0ff57693          	zext.b	a3,a0
+ 250:	06a7e163          	bltu	a5,a0,2b2 <mini_itoa.part.0+0xa4>
+ 254:	03068693          	addi	a3,a3,48
+ 258:	0ff6f693          	zext.b	a3,a3
+ 25c:	00148793          	addi	a5,s1,1
+ 260:	00d48023          	sb	a3,0(s1)
+ 264:	851a                	mv	a0,t1
+ 266:	c83a                	sw	a4,16(sp)
+ 268:	c63e                	sw	a5,12(sp)
+ 26a:	c42e                	sw	a1,8(sp)
+ 26c:	3d35                	jal	a8 <__hidden___udivsi3>
+ 26e:	4692                	lw	a3,4(sp)
+ 270:	45a2                	lw	a1,8(sp)
+ 272:	47b2                	lw	a5,12(sp)
+ 274:	4742                	lw	a4,16(sp)
+ 276:	832a                	mv	t1,a0
+ 278:	02b6fb63          	bgeu	a3,a1,2ae <mini_itoa.part.0+0xa0>
+ 27c:	4682                	lw	a3,0(sp)
+ 27e:	c699                	beqz	a3,28c <mini_itoa.part.0+0x7e>
+ 280:	02d00693          	li	a3,45
+ 284:	00d78023          	sb	a3,0(a5) # e000f000 <_eusrstack+0xc000e800>
+ 288:	00248793          	addi	a5,s1,2
+ 28c:	40e78533          	sub	a0,a5,a4
+ 290:	01f55693          	srli	a3,a0,0x1f
+ 294:	96aa                	add	a3,a3,a0
+ 296:	00078023          	sb	zero,0(a5)
+ 29a:	8685                	srai	a3,a3,0x1
+ 29c:	4601                	li	a2,0
+ 29e:	17fd                	addi	a5,a5,-1
+ 2a0:	00d64b63          	blt	a2,a3,2b6 <mini_itoa.part.0+0xa8>
+ 2a4:	40f2                	lw	ra,28(sp)
+ 2a6:	4462                	lw	s0,24(sp)
+ 2a8:	44d2                	lw	s1,20(sp)
+ 2aa:	6105                	addi	sp,sp,32
+ 2ac:	8082                	ret
+ 2ae:	84be                	mv	s1,a5
+ 2b0:	b761                	j	238 <mini_itoa.part.0+0x2a>
+ 2b2:	96a2                	add	a3,a3,s0
+ 2b4:	b755                	j	258 <mini_itoa.part.0+0x4a>
+ 2b6:	00c705b3          	add	a1,a4,a2
+ 2ba:	0007c283          	lbu	t0,0(a5)
+ 2be:	0005c303          	lbu	t1,0(a1)
+ 2c2:	0605                	addi	a2,a2,1
+ 2c4:	00558023          	sb	t0,0(a1)
+ 2c8:	00678023          	sb	t1,0(a5)
+ 2cc:	bfc9                	j	29e <mini_itoa.part.0+0x90>
+
+000002ce <ssd1306_i2c_setup>:
+void ssd1306_i2c_setup(void)
+{
+	uint16_t tempreg;
+	
+	// Reset I2C1 to init all regs
+	RCC->APB1PRSTR |= RCC_APB1Periph_I2C1;
+ 2ce:	400217b7          	lui	a5,0x40021
+ 2d2:	4b98                	lw	a4,16(a5)
+ 2d4:	002006b7          	lui	a3,0x200
+ 2d8:	8f55                	or	a4,a4,a3
+ 2da:	cb98                	sw	a4,16(a5)
+	RCC->APB1PRSTR &= ~RCC_APB1Periph_I2C1;
+ 2dc:	4b98                	lw	a4,16(a5)
+ 2de:	ffe006b7          	lui	a3,0xffe00
+ 2e2:	16fd                	addi	a3,a3,-1 # ffdfffff <_eusrstack+0xdfdff7ff>
+ 2e4:	8f75                	and	a4,a4,a3
+ 2e6:	cb98                	sw	a4,16(a5)
+	
+	// set freq
+	tempreg = I2C1->CTLR2;
+ 2e8:	400057b7          	lui	a5,0x40005
+ 2ec:	4047d703          	lhu	a4,1028(a5) # 40005404 <_eusrstack+0x20004c04>
+	tempreg &= ~I2C_CTLR2_FREQ;
+ 2f0:	66c1                	lui	a3,0x10
+ 2f2:	fc068693          	addi	a3,a3,-64 # ffc0 <i2c_oled_test.c.066c5661+0xd70b>
+ 2f6:	8f75                	and	a4,a4,a3
+	tempreg |= (FUNCONF_SYSTEM_CORE_CLOCK/SSD1306_I2C_PRERATE)&I2C_CTLR2_FREQ;
+ 2f8:	01876713          	ori	a4,a4,24
+	I2C1->CTLR2 = tempreg;
+ 2fc:	40e79223          	sh	a4,1028(a5)
+	tempreg = (FUNCONF_SYSTEM_CORE_CLOCK/(25*SSD1306_I2C_CLKRATE))&I2C_CKCFGR_CCR;
+	tempreg |= I2C_CKCFGR_DUTY;
+#endif
+	tempreg |= I2C_CKCFGR_FS;
+#endif
+	I2C1->CKCFGR = tempreg;
+ 300:	7771                	lui	a4,0xffffc
+ 302:	0705                	addi	a4,a4,1 # ffffc001 <_eusrstack+0xdfffb801>
+ 304:	40e79e23          	sh	a4,1052(a5)
+	// initialize the state
+	ssd1306_i2c_irq_state = 0;
+#endif
+	
+	// Enable I2C
+	I2C1->CTLR1 |= I2C_CTLR1_PE;
+ 308:	4007d703          	lhu	a4,1024(a5)
+ 30c:	00176713          	ori	a4,a4,1
+ 310:	40e79023          	sh	a4,1024(a5)
+
+	// set ACK mode
+	I2C1->CTLR1 |= I2C_CTLR1_ACK;
+ 314:	4007d703          	lhu	a4,1024(a5)
+ 318:	40076713          	ori	a4,a4,1024
+ 31c:	40e79023          	sh	a4,1024(a5)
+}
+ 320:	8082                	ret
+
+00000322 <ssd1306_drawImage.constprop.0>:
+
+/*
+ * draw a an image from an array, directly into to the display buffer
+ * the color modes allow for overwriting and even layering (sprites!)
+ */
+void ssd1306_drawImage(uint32_t x, uint32_t y, const unsigned char* input, uint32_t width, uint32_t height, uint32_t color_mode) {
+ 322:	177d                	addi	a4,a4,-1
+ 324:	fcc10113          	addi	sp,sp,-52
+ 328:	00b707b3          	add	a5,a4,a1
+ 32c:	c63e                	sw	a5,12(sp)
+ 32e:	c0418793          	addi	a5,gp,-1020 # 20000000 <ssd1306_buffer>
+ 332:	d822                	sw	s0,48(sp)
+ 334:	d626                	sw	s1,44(sp)
+ 336:	ca2a                	sw	a0,20(sp)
+ 338:	cc32                	sw	a2,24(sp)
+	uint32_t x_absolute;
+	uint32_t y_absolute;
+	uint32_t pixel;
+	uint32_t bytes_to_draw = width / 8;
+ 33a:	0036d413          	srli	s0,a3,0x3
+ 33e:	4301                	li	t1,0
+			break;
+		}
+
+		// SSD1306 is in vertical mode, yet we want to draw horizontally, which necessitates assembling the output bytes from the input data
+		// bitmask for current pixel in vertical (output) byte
+		uint32_t v_mask = 1 << (y_absolute & 7);
+ 340:	4485                	li	s1,1
+ 342:	ce3e                	sw	a5,28(sp)
+ 344:	46f2                	lw	a3,28(sp)
+				x_absolute = x + 8 * byte + pixel;
+				if (x_absolute >= SSD1306_W) {
+					break;
+				}
+				// looking at the horizontal display, we're drawing bytes bottom to top, not left to right, hence y / 8
+				buffer_addr = x_absolute + SSD1306_W * (y_absolute / 8);
+ 346:	0035d793          	srli	a5,a1,0x3
+ 34a:	079e                	slli	a5,a5,0x7
+ 34c:	97b6                	add	a5,a5,a3
+		uint32_t v_mask = 1 << (y_absolute & 7);
+ 34e:	0075f713          	andi	a4,a1,7
+			uint32_t input_byte = input[byte + line * bytes_to_draw];
+ 352:	46e2                	lw	a3,24(sp)
+		uint32_t v_mask = 1 << (y_absolute & 7);
+ 354:	00e49733          	sll	a4,s1,a4
+				uint8_t input_pixel = input_byte & (0x80 >> pixel); // MSB first (default)
+#endif
+				switch (color_mode) {
+					case 0:
+						// write pixels as they are
+						ssd1306_buffer[buffer_addr] = (ssd1306_buffer[buffer_addr] & ~v_mask) | (input_pixel ? v_mask : 0);
+ 358:	0ff77713          	zext.b	a4,a4
+ 35c:	c83e                	sw	a5,16(sp)
+				buffer_addr = x_absolute + SSD1306_W * (y_absolute / 8);
+ 35e:	47d2                	lw	a5,20(sp)
+			uint32_t input_byte = input[byte + line * bytes_to_draw];
+ 360:	969a                	add	a3,a3,t1
+						ssd1306_buffer[buffer_addr] = (ssd1306_buffer[buffer_addr] & ~v_mask) | (input_pixel ? v_mask : 0);
+ 362:	c03a                	sw	a4,0(sp)
+ 364:	fff74713          	not	a4,a4
+		for (uint32_t byte = 0; byte < bytes_to_draw; byte++) {
+ 368:	4601                	li	a2,0
+			uint32_t input_byte = input[byte + line * bytes_to_draw];
+ 36a:	d036                	sw	a3,32(sp)
+						ssd1306_buffer[buffer_addr] = (ssd1306_buffer[buffer_addr] & ~v_mask) | (input_pixel ? v_mask : 0);
+ 36c:	d43a                	sw	a4,40(sp)
+			uint32_t input_byte = input[byte + line * bytes_to_draw];
+ 36e:	5702                	lw	a4,32(sp)
+ 370:	9732                	add	a4,a4,a2
+ 372:	00074703          	lbu	a4,0(a4)
+ 376:	c23a                	sw	a4,4(sp)
+				if (x_absolute >= SSD1306_W) {
+ 378:	07f00713          	li	a4,127
+ 37c:	04f76663          	bltu	a4,a5,3c8 <ssd1306_drawImage.constprop.0+0xa6>
+ 380:	4742                	lw	a4,16(sp)
+ 382:	08000693          	li	a3,128
+ 386:	8e9d                	sub	a3,a3,a5
+ 388:	00e78533          	add	a0,a5,a4
+ 38c:	d236                	sw	a3,36(sp)
+			for (pixel = 0; pixel < 8; pixel++) {
+ 38e:	4701                	li	a4,0
+				uint8_t input_pixel = input_byte & (1 << pixel);  // LSB first
+ 390:	4692                	lw	a3,4(sp)
+ 392:	00e492b3          	sll	t0,s1,a4
+						ssd1306_buffer[buffer_addr] = (ssd1306_buffer[buffer_addr] & ~v_mask) | (input_pixel ? v_mask : 0);
+ 396:	4382                	lw	t2,0(sp)
+				uint8_t input_pixel = input_byte & (1 << pixel);  // LSB first
+ 398:	0056f6b3          	and	a3,a3,t0
+ 39c:	c436                	sw	a3,8(sp)
+						ssd1306_buffer[buffer_addr] = (ssd1306_buffer[buffer_addr] & ~v_mask) | (input_pixel ? v_mask : 0);
+ 39e:	52a2                	lw	t0,40(sp)
+ 3a0:	00054683          	lbu	a3,0(a0)
+ 3a4:	0056f6b3          	and	a3,a3,t0
+ 3a8:	42a2                	lw	t0,8(sp)
+ 3aa:	00029363          	bnez	t0,3b0 <ssd1306_drawImage.constprop.0+0x8e>
+ 3ae:	4381                	li	t2,0
+ 3b0:	0076e6b3          	or	a3,a3,t2
+ 3b4:	00d50023          	sb	a3,0(a0)
+			for (pixel = 0; pixel < 8; pixel++) {
+ 3b8:	0705                	addi	a4,a4,1
+ 3ba:	46a1                	li	a3,8
+ 3bc:	00d70663          	beq	a4,a3,3c8 <ssd1306_drawImage.constprop.0+0xa6>
+				if (x_absolute >= SSD1306_W) {
+ 3c0:	5692                	lw	a3,36(sp)
+ 3c2:	0505                	addi	a0,a0,1
+ 3c4:	fce696e3          	bne	a3,a4,390 <ssd1306_drawImage.constprop.0+0x6e>
+		for (uint32_t byte = 0; byte < bytes_to_draw; byte++) {
+ 3c8:	0605                	addi	a2,a2,1
+ 3ca:	07a1                	addi	a5,a5,8
+ 3cc:	fa8611e3          	bne	a2,s0,36e <ssd1306_drawImage.constprop.0+0x4c>
+	for (uint32_t line = 0; line < height; line++) {
+ 3d0:	47b2                	lw	a5,12(sp)
+ 3d2:	00b78863          	beq	a5,a1,3e2 <ssd1306_drawImage.constprop.0+0xc0>
+		y_absolute = y + line;
+ 3d6:	0585                	addi	a1,a1,1
+		if (y_absolute >= SSD1306_H) {
+ 3d8:	02000793          	li	a5,32
+ 3dc:	9322                	add	t1,t1,s0
+ 3de:	f6f593e3          	bne	a1,a5,344 <ssd1306_drawImage.constprop.0+0x22>
+		}
+		#if SSD1306_LOG_IMAGE == 1
+		printf("\n\r");
+		#endif
+	}
+}
+ 3e2:	5442                	lw	s0,48(sp)
+ 3e4:	54b2                	lw	s1,44(sp)
+ 3e6:	03410113          	addi	sp,sp,52
+ 3ea:	8082                	ret
+
+000003ec <internal_handle_input.constprop.0>:
+ 3ec:	e00007b7          	lui	a5,0xe0000
+ 3f0:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 3f4:	439c                	lw	a5,0(a5)
+ 3f6:	8082                	ret
+
+000003f8 <_write.constprop.0>:
+ 3f8:	1111                	addi	sp,sp,-28
+ 3fa:	ca22                	sw	s0,20(sp)
+ 3fc:	e0000437          	lui	s0,0xe0000
+ 400:	0f440413          	addi	s0,s0,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 404:	401c                	lw	a5,0(s0)
+ 406:	cc06                	sw	ra,24(sp)
+ 408:	c826                	sw	s1,16(sp)
+ 40a:	0c07f793          	andi	a5,a5,192
+ 40e:	0c000713          	li	a4,192
+ 412:	00e78b63          	beq	a5,a4,428 <_write.constprop.0+0x30>
+ 416:	c602                	sw	zero,12(sp)
+ 418:	84ae                	mv	s1,a1
+ 41a:	e9dd                	bnez	a1,4d0 <_write.constprop.0+0xd8>
+ 41c:	401c                	lw	a5,0(s0)
+ 41e:	c789                	beqz	a5,428 <_write.constprop.0+0x30>
+ 420:	0807f793          	andi	a5,a5,128
+ 424:	e391                	bnez	a5,428 <_write.constprop.0+0x30>
+ 426:	37d9                	jal	3ec <internal_handle_input.constprop.0>
+ 428:	4481                	li	s1,0
+ 42a:	40e2                	lw	ra,24(sp)
+ 42c:	4452                	lw	s0,20(sp)
+ 42e:	8526                	mv	a0,s1
+ 430:	44c2                	lw	s1,16(sp)
+ 432:	0171                	addi	sp,sp,28
+ 434:	8082                	ret
+ 436:	40f48733          	sub	a4,s1,a5
+ 43a:	469d                	li	a3,7
+ 43c:	00e6d363          	bge	a3,a4,442 <_write.constprop.0+0x4a>
+ 440:	471d                	li	a4,7
+ 442:	001006b7          	lui	a3,0x100
+ 446:	0685                	addi	a3,a3,1 # 100001 <i2c_oled_test.c.066c5661+0xfd74c>
+ 448:	4010                	lw	a2,0(s0)
+ 44a:	08067593          	andi	a1,a2,128
+ 44e:	e1a5                	bnez	a1,4ae <_write.constprop.0+0xb6>
+ 450:	ca01                	beqz	a2,460 <_write.constprop.0+0x68>
+ 452:	c42a                	sw	a0,8(sp)
+ 454:	c23a                	sw	a4,4(sp)
+ 456:	c03e                	sw	a5,0(sp)
+ 458:	3f51                	jal	3ec <internal_handle_input.constprop.0>
+ 45a:	4522                	lw	a0,8(sp)
+ 45c:	4712                	lw	a4,4(sp)
+ 45e:	4782                	lw	a5,0(sp)
+ 460:	0070                	addi	a2,sp,12
+ 462:	468d                	li	a3,3
+ 464:	85b2                	mv	a1,a2
+ 466:	04e6cb63          	blt	a3,a4,4bc <_write.constprop.0+0xc4>
+ 46a:	4632                	lw	a2,12(sp)
+ 46c:	e00006b7          	lui	a3,0xe0000
+ 470:	0f868693          	addi	a3,a3,248 # e00000f8 <_eusrstack+0xbffff8f8>
+ 474:	c290                	sw	a2,0(a3)
+ 476:	430d                	li	t1,3
+ 478:	00f50633          	add	a2,a0,a5
+ 47c:	4681                	li	a3,0
+ 47e:	00064383          	lbu	t2,0(a2)
+ 482:	0685                	addi	a3,a3,1
+ 484:	00d582b3          	add	t0,a1,a3
+ 488:	00728023          	sb	t2,0(t0)
+ 48c:	00d70563          	beq	a4,a3,496 <_write.constprop.0+0x9e>
+ 490:	0605                	addi	a2,a2,1
+ 492:	fe6696e3          	bne	a3,t1,47e <_write.constprop.0+0x86>
+ 496:	00470693          	addi	a3,a4,4
+ 49a:	f806e693          	ori	a3,a3,-128
+ 49e:	00d10623          	sb	a3,12(sp)
+ 4a2:	46b2                	lw	a3,12(sp)
+ 4a4:	97ba                	add	a5,a5,a4
+ 4a6:	c014                	sw	a3,0(s0)
+ 4a8:	f897c7e3          	blt	a5,s1,436 <_write.constprop.0+0x3e>
+ 4ac:	bfbd                	j	42a <_write.constprop.0+0x32>
+ 4ae:	16fd                	addi	a3,a3,-1
+ 4b0:	fec1                	bnez	a3,448 <_write.constprop.0+0x50>
+ 4b2:	401c                	lw	a5,0(s0)
+ 4b4:	0c07e793          	ori	a5,a5,192
+ 4b8:	c01c                	sw	a5,0(s0)
+ 4ba:	b7bd                	j	428 <_write.constprop.0+0x30>
+ 4bc:	00d78333          	add	t1,a5,a3
+ 4c0:	932a                	add	t1,t1,a0
+ 4c2:	00034303          	lbu	t1,0(t1)
+ 4c6:	0685                	addi	a3,a3,1
+ 4c8:	0605                	addi	a2,a2,1
+ 4ca:	fe660fa3          	sb	t1,-1(a2)
+ 4ce:	bf61                	j	466 <_write.constprop.0+0x6e>
+ 4d0:	4781                	li	a5,0
+ 4d2:	bfd9                	j	4a8 <_write.constprop.0+0xb0>
+
+000004d4 <__puts_uart>:
+ 4d4:	1151                	addi	sp,sp,-12
+ 4d6:	c222                	sw	s0,4(sp)
+ 4d8:	c406                	sw	ra,8(sp)
+ 4da:	842e                	mv	s0,a1
+ 4dc:	3f31                	jal	3f8 <_write.constprop.0>
+ 4de:	40a2                	lw	ra,8(sp)
+ 4e0:	8522                	mv	a0,s0
+ 4e2:	4412                	lw	s0,4(sp)
+ 4e4:	0131                	addi	sp,sp,12
+ 4e6:	8082                	ret
+
+000004e8 <handle_reset>:
+ 4e8:	20000197          	auipc	gp,0x20000
+ 4ec:	f1418193          	addi	gp,gp,-236 # 200003fc <__global_pointer$>
+ 4f0:	40418113          	addi	sp,gp,1028 # 20000800 <_eusrstack>
+ 4f4:	6509                	lui	a0,0x2
+ 4f6:	88050513          	addi	a0,a0,-1920 # 1880 <ch32fun.c.fa2fc96c+0x10e>
+ 4fa:	30051073          	csrw	mstatus,a0
+ 4fe:	468d                	li	a3,3
+ 500:	00000517          	auipc	a0,0x0
+ 504:	b0050513          	addi	a0,a0,-1280 # 0 <InterruptVector>
+ 508:	8d55                	or	a0,a0,a3
+ 50a:	30551073          	csrw	mtvec,a0
+ 50e:	c0418513          	addi	a0,gp,-1020 # 20000000 <ssd1306_buffer>
+ 512:	e0418593          	addi	a1,gp,-508 # 20000200 <_ebss>
+ 516:	4601                	li	a2,0
+ 518:	00b55663          	bge	a0,a1,524 <handle_reset+0x3c>
+ 51c:	c110                	sw	a2,0(a0)
+ 51e:	0511                	addi	a0,a0,4
+ 520:	feb54ee3          	blt	a0,a1,51c <handle_reset+0x34>
+ 524:	00001517          	auipc	a0,0x1
+ 528:	a3450513          	addi	a0,a0,-1484 # f58 <_data_lma>
+ 52c:	c0418593          	addi	a1,gp,-1020 # 20000000 <ssd1306_buffer>
+ 530:	c0418613          	addi	a2,gp,-1020 # 20000000 <ssd1306_buffer>
+ 534:	00c58863          	beq	a1,a2,544 <handle_reset+0x5c>
+ 538:	4114                	lw	a3,0(a0)
+ 53a:	c194                	sw	a3,0(a1)
+ 53c:	0511                	addi	a0,a0,4
+ 53e:	0591                	addi	a1,a1,4
+ 540:	fec59ae3          	bne	a1,a2,534 <handle_reset+0x4c>
+ 544:	e000f7b7          	lui	a5,0xe000f
+ 548:	4705                	li	a4,1
+ 54a:	c398                	sw	a4,0(a5)
+ 54c:	6785                	lui	a5,0x1
+ 54e:	a1278793          	addi	a5,a5,-1518 # a12 <main>
+ 552:	34179073          	csrw	mepc,a5
+ 556:	30200073          	mret
+
+0000055a <ADC1_2_IRQHandler>:
+
+// Return the Machine Exception Program Register (MEPC)
+static inline uint32_t __get_MEPC(void)
+{
+	uint32_t result;
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mepc" : "=r"(result));
+ 55a:	34102573          	csrr	a0,mepc
+void DefaultIRQHandler( void )
+{
+#if FUNCONF_DEBUG_HARDFAULT && ( FUNCONF_USE_DEBUGPRINTF || FUNCONF_USE_UARTPRINTF || FUNCONF_USE_USBPRINTF )
+	//This is kind of like a crash handler.
+	//printf( "DEAD MSTATUS:%08x MTVAL:%08x MCAUSE:%08x MEPC:%08x\n", (int)__get_MSTATUS(), (int)__get_MTVAL(), (int)__get_MCAUSE(), (int)__get_MEPC() );
+	PrintHex( __get_MEPC() ); // "addr2line -e debugprintfdemo.elf 0x000007e6" ---> debugprintfdemo.c:45
+ 55e:	3199                	jal	1a4 <PrintHex>
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0, mstatus": "=r"(result) );
+ 560:	30002573          	csrr	a0,mstatus
+	PrintHex( __get_MSTATUS() );
+ 564:	3181                	jal	1a4 <PrintHex>
+
+// Return the Machine Trap Value Register (MTVAL)
+static inline uint32_t __get_MTVAL(void)
+{
+	uint32_t result;
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mtval" : "=r" (result) );
+ 566:	34302573          	csrr	a0,mtval
+	PrintHex( __get_MTVAL() );
+ 56a:	392d                	jal	1a4 <PrintHex>
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mcause": "=r"(result));
+ 56c:	34202573          	csrr	a0,mcause
+	PrintHex( __get_MCAUSE() );
+ 570:	3915                	jal	1a4 <PrintHex>
+#if FUNCONF_USE_DEBUGPRINTF
+	while( (*DMDATA0) & 0x80 );
+ 572:	e00007b7          	lui	a5,0xe0000
+ 576:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 57a:	4398                	lw	a4,0(a5)
+ 57c:	08077713          	andi	a4,a4,128
+ 580:	ff6d                	bnez	a4,57a <ADC1_2_IRQHandler+0x20>
+	*DMDATA0 = 0x0a85;
+ 582:	6705                	lui	a4,0x1
+ 584:	a8570713          	addi	a4,a4,-1403 # a85 <main+0x73>
+ 588:	c398                	sw	a4,0(a5)
+	while( (*DMDATA0) & 0x80 );
+ 58a:	e00007b7          	lui	a5,0xe0000
+ 58e:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ 592:	4398                	lw	a4,0(a5)
+ 594:	08077713          	andi	a4,a4,128
+ 598:	ff6d                	bnez	a4,592 <ADC1_2_IRQHandler+0x38>
+	*DMDATA0 = 0xaaaaaa83;
+ 59a:	aaaab737          	lui	a4,0xaaaab
+ 59e:	a8370713          	addi	a4,a4,-1405 # aaaaaa83 <_eusrstack+0x8aaaa283>
+ 5a2:	c398                	sw	a4,0(a5)
+	putchar( '\n' );
+#endif
+#endif
+	//printf( "DEAD MSTATUS:%08x MTVAL:%08x MCAUSE:%08x MEPC:%08x\n", (int)__get_MSTATUS(), (int)__get_MTVAL(), (int)__get_MCAUSE(), (int)__get_MEPC() );
+	// Infinite Loop
+	asm volatile( "1: j 1b" );
+ 5a4:	a001                	j	5a4 <ADC1_2_IRQHandler+0x4a>
+
+000005a6 <NMI_Handler>:
+ * 			The sys clock is switched to HSI.
+ * 			Clears the CSSF flag in RCC->INTR
+ */
+void NMI_RCC_CSS_IRQHandler( void )
+{
+	RCC->INTR |= RCC_CSSC;	// clear the clock security int flag
+ 5a6:	40021737          	lui	a4,0x40021
+ 5aa:	471c                	lw	a5,8(a4)
+ 5ac:	008006b7          	lui	a3,0x800
+ 5b0:	8fd5                	or	a5,a5,a3
+ 5b2:	c71c                	sw	a5,8(a4)
+
+000005b4 <strlen>:
+ 5b4:	87aa                	mv	a5,a0
+ 5b6:	0007c703          	lbu	a4,0(a5)
+ 5ba:	e701                	bnez	a4,5c2 <strlen+0xe>
+ 5bc:	40a78533          	sub	a0,a5,a0
+ 5c0:	8082                	ret
+ 5c2:	0785                	addi	a5,a5,1
+ 5c4:	bfcd                	j	5b6 <strlen+0x2>
+
+000005c6 <mini_vpprintf>:
+ 5c6:	fa410113          	addi	sp,sp,-92
+ 5ca:	caa2                	sw	s0,84(sp)
+ 5cc:	c8a6                	sw	s1,80(sp)
+ 5ce:	cc86                	sw	ra,88(sp)
+ 5d0:	c02a                	sw	a0,0(sp)
+ 5d2:	c22e                	sw	a1,4(sp)
+ 5d4:	8432                	mv	s0,a2
+ 5d6:	84b6                	mv	s1,a3
+ 5d8:	ca02                	sw	zero,20(sp)
+ 5da:	00044783          	lbu	a5,0(s0)
+ 5de:	00140693          	addi	a3,s0,1
+ 5e2:	00f10fa3          	sb	a5,31(sp)
+ 5e6:	eb81                	bnez	a5,5f6 <mini_vpprintf+0x30>
+ 5e8:	40e6                	lw	ra,88(sp)
+ 5ea:	4456                	lw	s0,84(sp)
+ 5ec:	4552                	lw	a0,20(sp)
+ 5ee:	44c6                	lw	s1,80(sp)
+ 5f0:	05c10113          	addi	sp,sp,92
+ 5f4:	8082                	ret
+ 5f6:	c636                	sw	a3,12(sp)
+ 5f8:	02500713          	li	a4,37
+ 5fc:	02e78063          	beq	a5,a4,61c <mini_vpprintf+0x56>
+ 600:	4612                	lw	a2,4(sp)
+ 602:	4782                	lw	a5,0(sp)
+ 604:	4585                	li	a1,1
+ 606:	01f10513          	addi	a0,sp,31
+ 60a:	9782                	jalr	a5
+ 60c:	46b2                	lw	a3,12(sp)
+ 60e:	c426                	sw	s1,8(sp)
+ 610:	8436                	mv	s0,a3
+ 612:	47d2                	lw	a5,20(sp)
+ 614:	44a2                	lw	s1,8(sp)
+ 616:	97aa                	add	a5,a5,a0
+ 618:	ca3e                	sw	a5,20(sp)
+ 61a:	b7c1                	j	5da <mini_vpprintf+0x14>
+ 61c:	00144703          	lbu	a4,1(s0)
+ 620:	03000613          	li	a2,48
+ 624:	03000693          	li	a3,48
+ 628:	00e10fa3          	sb	a4,31(sp)
+ 62c:	c632                	sw	a2,12(sp)
+ 62e:	00240793          	addi	a5,s0,2
+ 632:	08d71263          	bne	a4,a3,6b6 <mini_vpprintf+0xf0>
+ 636:	843e                	mv	s0,a5
+ 638:	4681                	li	a3,0
+ 63a:	4781                	li	a5,0
+ 63c:	45a5                	li	a1,9
+ 63e:	a811                	j	652 <mini_vpprintf+0x8c>
+ 640:	00279713          	slli	a4,a5,0x2
+ 644:	0405                	addi	s0,s0,1
+ 646:	97ba                	add	a5,a5,a4
+ 648:	fff44703          	lbu	a4,-1(s0)
+ 64c:	0786                	slli	a5,a5,0x1
+ 64e:	97b2                	add	a5,a5,a2
+ 650:	4685                	li	a3,1
+ 652:	fd070613          	addi	a2,a4,-48 # 40020fd0 <_eusrstack+0x200207d0>
+ 656:	0ff67513          	zext.b	a0,a2
+ 65a:	fea5f3e3          	bgeu	a1,a0,640 <mini_vpprintf+0x7a>
+ 65e:	c299                	beqz	a3,664 <mini_vpprintf+0x9e>
+ 660:	00e10fa3          	sb	a4,31(sp)
+ 664:	c83e                	sw	a5,16(sp)
+ 666:	46e1                	li	a3,24
+ 668:	00f6d363          	bge	a3,a5,66e <mini_vpprintf+0xa8>
+ 66c:	c836                	sw	a3,16(sp)
+ 66e:	06c00613          	li	a2,108
+ 672:	4681                	li	a3,0
+ 674:	00c71863          	bne	a4,a2,684 <mini_vpprintf+0xbe>
+ 678:	00044703          	lbu	a4,0(s0)
+ 67c:	4685                	li	a3,1
+ 67e:	0405                	addi	s0,s0,1
+ 680:	00e10fa3          	sb	a4,31(sp)
+ 684:	01f14603          	lbu	a2,31(sp)
+ 688:	06400713          	li	a4,100
+ 68c:	06e60563          	beq	a2,a4,6f6 <mini_vpprintf+0x130>
+ 690:	02c76763          	bltu	a4,a2,6be <mini_vpprintf+0xf8>
+ 694:	05800793          	li	a5,88
+ 698:	0af60063          	beq	a2,a5,738 <mini_vpprintf+0x172>
+ 69c:	06300793          	li	a5,99
+ 6a0:	0af60d63          	beq	a2,a5,75a <mini_vpprintf+0x194>
+ 6a4:	d231                	beqz	a2,5e8 <mini_vpprintf+0x22>
+ 6a6:	4612                	lw	a2,4(sp)
+ 6a8:	4782                	lw	a5,0(sp)
+ 6aa:	4585                	li	a1,1
+ 6ac:	01f10513          	addi	a0,sp,31
+ 6b0:	9782                	jalr	a5
+ 6b2:	c426                	sw	s1,8(sp)
+ 6b4:	bfb9                	j	612 <mini_vpprintf+0x4c>
+ 6b6:	02000693          	li	a3,32
+ 6ba:	c636                	sw	a3,12(sp)
+ 6bc:	bfad                	j	636 <mini_vpprintf+0x70>
+ 6be:	07500713          	li	a4,117
+ 6c2:	02e60a63          	beq	a2,a4,6f6 <mini_vpprintf+0x130>
+ 6c6:	07800713          	li	a4,120
+ 6ca:	06e60763          	beq	a2,a4,738 <mini_vpprintf+0x172>
+ 6ce:	07300713          	li	a4,115
+ 6d2:	fce61ae3          	bne	a2,a4,6a6 <mini_vpprintf+0xe0>
+ 6d6:	cc3e                	sw	a5,24(sp)
+ 6d8:	00448793          	addi	a5,s1,4
+ 6dc:	4084                	lw	s1,0(s1)
+ 6de:	c43e                	sw	a5,8(sp)
+ 6e0:	8526                	mv	a0,s1
+ 6e2:	3dc9                	jal	5b4 <strlen>
+ 6e4:	47e2                	lw	a5,24(sp)
+ 6e6:	85aa                	mv	a1,a0
+ 6e8:	08f05663          	blez	a5,774 <mini_vpprintf+0x1ae>
+ 6ec:	46c2                	lw	a3,16(sp)
+ 6ee:	4632                	lw	a2,12(sp)
+ 6f0:	1838                	addi	a4,sp,56
+ 6f2:	8526                	mv	a0,s1
+ 6f4:	a01d                	j	71a <mini_vpprintf+0x154>
+ 6f6:	00448793          	addi	a5,s1,4
+ 6fa:	c43e                	sw	a5,8(sp)
+ 6fc:	c695                	beqz	a3,728 <mini_vpprintf+0x162>
+ 6fe:	f8b60613          	addi	a2,a2,-117
+ 702:	1018                	addi	a4,sp,32
+ 704:	00163693          	seqz	a3,a2
+ 708:	4088                	lw	a0,0(s1)
+ 70a:	4601                	li	a2,0
+ 70c:	45a9                	li	a1,10
+ 70e:	3601                	jal	20e <mini_itoa.part.0>
+ 710:	46c2                	lw	a3,16(sp)
+ 712:	4632                	lw	a2,12(sp)
+ 714:	1838                	addi	a4,sp,56
+ 716:	85aa                	mv	a1,a0
+ 718:	1008                	addi	a0,sp,32
+ 71a:	3411                	jal	11e <mini_pad>
+ 71c:	4612                	lw	a2,4(sp)
+ 71e:	85aa                	mv	a1,a0
+ 720:	1828                	addi	a0,sp,56
+ 722:	4782                	lw	a5,0(sp)
+ 724:	9782                	jalr	a5
+ 726:	b5f5                	j	612 <mini_vpprintf+0x4c>
+ 728:	07500793          	li	a5,117
+ 72c:	1018                	addi	a4,sp,32
+ 72e:	4685                	li	a3,1
+ 730:	fcf60ce3          	beq	a2,a5,708 <mini_vpprintf+0x142>
+ 734:	4681                	li	a3,0
+ 736:	bfc9                	j	708 <mini_vpprintf+0x142>
+ 738:	4088                	lw	a0,0(s1)
+ 73a:	fa860613          	addi	a2,a2,-88
+ 73e:	00448793          	addi	a5,s1,4
+ 742:	1018                	addi	a4,sp,32
+ 744:	4685                	li	a3,1
+ 746:	00163613          	seqz	a2,a2
+ 74a:	45c1                	li	a1,16
+ 74c:	c43e                	sw	a5,8(sp)
+ 74e:	34c1                	jal	20e <mini_itoa.part.0>
+ 750:	46c2                	lw	a3,16(sp)
+ 752:	4632                	lw	a2,12(sp)
+ 754:	85aa                	mv	a1,a0
+ 756:	1838                	addi	a4,sp,56
+ 758:	b7c1                	j	718 <mini_vpprintf+0x152>
+ 75a:	00448793          	addi	a5,s1,4
+ 75e:	c43e                	sw	a5,8(sp)
+ 760:	409c                	lw	a5,0(s1)
+ 762:	46c2                	lw	a3,16(sp)
+ 764:	4632                	lw	a2,12(sp)
+ 766:	00f10fa3          	sb	a5,31(sp)
+ 76a:	1838                	addi	a4,sp,56
+ 76c:	4585                	li	a1,1
+ 76e:	01f10513          	addi	a0,sp,31
+ 772:	b765                	j	71a <mini_vpprintf+0x154>
+ 774:	4612                	lw	a2,4(sp)
+ 776:	8526                	mv	a0,s1
+ 778:	b76d                	j	722 <mini_vpprintf+0x15c>
+
+0000077a <printf>:
+ 77a:	fdc10113          	addi	sp,sp,-36
+ 77e:	ca32                	sw	a2,20(sp)
+ 780:	862a                	mv	a2,a0
+ 782:	c82e                	sw	a1,16(sp)
+ 784:	cc36                	sw	a3,24(sp)
+ 786:	4581                	li	a1,0
+ 788:	0814                	addi	a3,sp,16
+ 78a:	4d400513          	li	a0,1236
+ 78e:	c606                	sw	ra,12(sp)
+ 790:	ce3a                	sw	a4,28(sp)
+ 792:	d03e                	sw	a5,32(sp)
+ 794:	c036                	sw	a3,0(sp)
+ 796:	3d05                	jal	5c6 <mini_vpprintf>
+ 798:	40b2                	lw	ra,12(sp)
+ 79a:	02410113          	addi	sp,sp,36
+ 79e:	8082                	ret
+
+000007a0 <ssd1306_i2c_error>:
+ * error handler
+ */
+uint8_t ssd1306_i2c_error(uint8_t err)
+{
+	// report error
+	printf("ssd1306_i2c_error - timeout waiting for %s\n\r", errstr[err]);
+ 7a0:	6785                	lui	a5,0x1
+ 7a2:	050a                	slli	a0,a0,0x2
+ 7a4:	f4478793          	addi	a5,a5,-188 # f44 <errstr>
+ 7a8:	97aa                	add	a5,a5,a0
+ 7aa:	438c                	lw	a1,0(a5)
+ 7ac:	6505                	lui	a0,0x1
+{
+ 7ae:	1151                	addi	sp,sp,-12
+	printf("ssd1306_i2c_error - timeout waiting for %s\n\r", errstr[err]);
+ 7b0:	b6c50513          	addi	a0,a0,-1172 # b6c <main+0x15a>
+{
+ 7b4:	c406                	sw	ra,8(sp)
+	printf("ssd1306_i2c_error - timeout waiting for %s\n\r", errstr[err]);
+ 7b6:	37d1                	jal	77a <printf>
+	
+	// reset & initialize I2C
+	ssd1306_i2c_setup();
+ 7b8:	3e19                	jal	2ce <ssd1306_i2c_setup>
+
+	return 1;
+}
+ 7ba:	40a2                	lw	ra,8(sp)
+ 7bc:	4505                	li	a0,1
+ 7be:	0131                	addi	sp,sp,12
+ 7c0:	8082                	ret
+
+000007c2 <ssd1306_i2c_send.constprop.0>:
+uint8_t ssd1306_i2c_send(uint8_t addr, const uint8_t *data, int sz)
+{
+	int32_t timeout;
+	
+	// wait for not busy
+	timeout = TIMEOUT_MAX;
+ 7c2:	6761                	lui	a4,0x18
+	while((I2C1->STAR2 & I2C_STAR2_BUSY) && (timeout--));
+ 7c4:	400057b7          	lui	a5,0x40005
+	timeout = TIMEOUT_MAX;
+ 7c8:	6a070713          	addi	a4,a4,1696 # 186a0 <i2c_oled_test.c.066c5661+0x15deb>
+	while((I2C1->STAR2 & I2C_STAR2_BUSY) && (timeout--));
+ 7cc:	40078793          	addi	a5,a5,1024 # 40005400 <_eusrstack+0x20004c00>
+ 7d0:	567d                	li	a2,-1
+ 7d2:	0187d683          	lhu	a3,24(a5)
+ 7d6:	8a89                	andi	a3,a3,2
+ 7d8:	c6dd                	beqz	a3,886 <ssd1306_i2c_send.constprop.0+0xc4>
+ 7da:	177d                	addi	a4,a4,-1
+ 7dc:	fec71be3          	bne	a4,a2,7d2 <ssd1306_i2c_send.constprop.0+0x10>
+	if(timeout==-1)
+		return ssd1306_i2c_error(0);
+ 7e0:	4501                	li	a0,0
+ 7e2:	a095                	j	846 <ssd1306_i2c_send.constprop.0+0x84>
+		while(!(I2C1->STAR1 & I2C_STAR1_TXE) && (timeout--));
+		if(timeout==-1)
+			return ssd1306_i2c_error(3);
+		
+		// send command
+		I2C1->DATAR = *data++;
+ 7e4:	00054783          	lbu	a5,0(a0)
+ 7e8:	0505                	addi	a0,a0,1
+ 7ea:	00f71823          	sh	a5,16(a4)
+	while(sz--)
+ 7ee:	04a59163          	bne	a1,a0,830 <ssd1306_i2c_send.constprop.0+0x6e>
+	}
+
+	// wait for tx complete
+	timeout = TIMEOUT_MAX;
+ 7f2:	66e1                	lui	a3,0x18
+	uint32_t status = I2C1->STAR1 | (I2C1->STAR2<<16);
+ 7f4:	40005737          	lui	a4,0x40005
+	while((!ssd1306_i2c_chk_evt(SSD1306_I2C_EVENT_MASTER_BYTE_TRANSMITTED)) && (timeout--));
+ 7f8:	00070637          	lui	a2,0x70
+	timeout = TIMEOUT_MAX;
+ 7fc:	6a068693          	addi	a3,a3,1696 # 186a0 <i2c_oled_test.c.066c5661+0x15deb>
+	uint32_t status = I2C1->STAR1 | (I2C1->STAR2<<16);
+ 800:	40070713          	addi	a4,a4,1024 # 40005400 <_eusrstack+0x20004c00>
+	while((!ssd1306_i2c_chk_evt(SSD1306_I2C_EVENT_MASTER_BYTE_TRANSMITTED)) && (timeout--));
+ 804:	08460613          	addi	a2,a2,132 # 70084 <i2c_oled_test.c.066c5661+0x6d7cf>
+ 808:	55fd                	li	a1,-1
+	uint32_t status = I2C1->STAR1 | (I2C1->STAR2<<16);
+ 80a:	01475503          	lhu	a0,20(a4)
+ 80e:	01875783          	lhu	a5,24(a4)
+ 812:	07c2                	slli	a5,a5,0x10
+ 814:	8fc9                	or	a5,a5,a0
+	while((!ssd1306_i2c_chk_evt(SSD1306_I2C_EVENT_MASTER_BYTE_TRANSMITTED)) && (timeout--));
+ 816:	8ff1                	and	a5,a5,a2
+ 818:	0ac78763          	beq	a5,a2,8c6 <ssd1306_i2c_send.constprop.0+0x104>
+ 81c:	16fd                	addi	a3,a3,-1
+ 81e:	feb696e3          	bne	a3,a1,80a <ssd1306_i2c_send.constprop.0+0x48>
+	if(timeout==-1)
+		return ssd1306_i2c_error(4);
+ 822:	4511                	li	a0,4
+ 824:	a00d                	j	846 <ssd1306_i2c_send.constprop.0+0x84>
+		while(!(I2C1->STAR1 & I2C_STAR1_TXE) && (timeout--));
+ 826:	40005737          	lui	a4,0x40005
+ 82a:	95aa                	add	a1,a1,a0
+ 82c:	40070713          	addi	a4,a4,1024 # 40005400 <_eusrstack+0x20004c00>
+	timeout = TIMEOUT_MAX;
+ 830:	67e1                	lui	a5,0x18
+ 832:	6a178793          	addi	a5,a5,1697 # 186a1 <i2c_oled_test.c.066c5661+0x15dec>
+		while(!(I2C1->STAR1 & I2C_STAR1_TXE) && (timeout--));
+ 836:	01475683          	lhu	a3,20(a4)
+ 83a:	0806f693          	andi	a3,a3,128
+ 83e:	f2dd                	bnez	a3,7e4 <ssd1306_i2c_send.constprop.0+0x22>
+ 840:	17fd                	addi	a5,a5,-1
+ 842:	fbf5                	bnez	a5,836 <ssd1306_i2c_send.constprop.0+0x74>
+			return ssd1306_i2c_error(3);
+ 844:	450d                	li	a0,3
+		return ssd1306_i2c_error(0);
+ 846:	bfa9                	j	7a0 <ssd1306_i2c_error>
+	I2C1->DATAR = addr<<1;
+ 848:	07800793          	li	a5,120
+ 84c:	00f71823          	sh	a5,16(a4)
+	uint32_t status = I2C1->STAR1 | (I2C1->STAR2<<16);
+ 850:	40005637          	lui	a2,0x40005
+	timeout = TIMEOUT_MAX;
+ 854:	6761                	lui	a4,0x18
+	while((!ssd1306_i2c_chk_evt(SSD1306_I2C_EVENT_MASTER_TRANSMITTER_MODE_SELECTED)) && (timeout--));
+ 856:	000706b7          	lui	a3,0x70
+	timeout = TIMEOUT_MAX;
+ 85a:	6a070713          	addi	a4,a4,1696 # 186a0 <i2c_oled_test.c.066c5661+0x15deb>
+	uint32_t status = I2C1->STAR1 | (I2C1->STAR2<<16);
+ 85e:	40060613          	addi	a2,a2,1024 # 40005400 <_eusrstack+0x20004c00>
+	while((!ssd1306_i2c_chk_evt(SSD1306_I2C_EVENT_MASTER_TRANSMITTER_MODE_SELECTED)) && (timeout--));
+ 862:	08268693          	addi	a3,a3,130 # 70082 <i2c_oled_test.c.066c5661+0x6d7cd>
+ 866:	537d                	li	t1,-1
+	uint32_t status = I2C1->STAR1 | (I2C1->STAR2<<16);
+ 868:	01465283          	lhu	t0,20(a2)
+ 86c:	01865783          	lhu	a5,24(a2)
+ 870:	07c2                	slli	a5,a5,0x10
+ 872:	0057e7b3          	or	a5,a5,t0
+	while((!ssd1306_i2c_chk_evt(SSD1306_I2C_EVENT_MASTER_TRANSMITTER_MODE_SELECTED)) && (timeout--));
+ 876:	8ff5                	and	a5,a5,a3
+ 878:	fad787e3          	beq	a5,a3,826 <ssd1306_i2c_send.constprop.0+0x64>
+ 87c:	177d                	addi	a4,a4,-1
+ 87e:	fe6715e3          	bne	a4,t1,868 <ssd1306_i2c_send.constprop.0+0xa6>
+		return ssd1306_i2c_error(2);
+ 882:	4509                	li	a0,2
+ 884:	b7c9                	j	846 <ssd1306_i2c_send.constprop.0+0x84>
+	I2C1->CTLR1 |= I2C_CTLR1_START;
+ 886:	0007d703          	lhu	a4,0(a5)
+	timeout = TIMEOUT_MAX;
+ 88a:	66e1                	lui	a3,0x18
+	while((!ssd1306_i2c_chk_evt(SSD1306_I2C_EVENT_MASTER_MODE_SELECT)) && (timeout--));
+ 88c:	00030637          	lui	a2,0x30
+	I2C1->CTLR1 |= I2C_CTLR1_START;
+ 890:	10076713          	ori	a4,a4,256
+ 894:	00e79023          	sh	a4,0(a5)
+	uint32_t status = I2C1->STAR1 | (I2C1->STAR2<<16);
+ 898:	40005737          	lui	a4,0x40005
+	timeout = TIMEOUT_MAX;
+ 89c:	6a068693          	addi	a3,a3,1696 # 186a0 <i2c_oled_test.c.066c5661+0x15deb>
+	uint32_t status = I2C1->STAR1 | (I2C1->STAR2<<16);
+ 8a0:	40070713          	addi	a4,a4,1024 # 40005400 <_eusrstack+0x20004c00>
+	while((!ssd1306_i2c_chk_evt(SSD1306_I2C_EVENT_MASTER_MODE_SELECT)) && (timeout--));
+ 8a4:	0605                	addi	a2,a2,1 # 30001 <i2c_oled_test.c.066c5661+0x2d74c>
+ 8a6:	537d                	li	t1,-1
+	uint32_t status = I2C1->STAR1 | (I2C1->STAR2<<16);
+ 8a8:	01475283          	lhu	t0,20(a4)
+ 8ac:	01875783          	lhu	a5,24(a4)
+ 8b0:	07c2                	slli	a5,a5,0x10
+ 8b2:	0057e7b3          	or	a5,a5,t0
+	while((!ssd1306_i2c_chk_evt(SSD1306_I2C_EVENT_MASTER_MODE_SELECT)) && (timeout--));
+ 8b6:	8ff1                	and	a5,a5,a2
+ 8b8:	f8c788e3          	beq	a5,a2,848 <ssd1306_i2c_send.constprop.0+0x86>
+ 8bc:	16fd                	addi	a3,a3,-1
+ 8be:	fe6695e3          	bne	a3,t1,8a8 <ssd1306_i2c_send.constprop.0+0xe6>
+		return ssd1306_i2c_error(1);
+ 8c2:	4505                	li	a0,1
+ 8c4:	b749                	j	846 <ssd1306_i2c_send.constprop.0+0x84>
+
+	// set STOP condition
+	I2C1->CTLR1 |= I2C_CTLR1_STOP;
+ 8c6:	00075783          	lhu	a5,0(a4)
+	
+	// we're happy
+	return 0;
+}
+ 8ca:	4501                	li	a0,0
+	I2C1->CTLR1 |= I2C_CTLR1_STOP;
+ 8cc:	2007e793          	ori	a5,a5,512
+ 8d0:	00f71023          	sh	a5,0(a4)
+}
+ 8d4:	8082                	ret
+
+000008d6 <ssd1306_cmd>:
+{
+ 8d6:	7179                	addi	sp,sp,-48
+	
+	/* build command or data packets */
+	if(cmd)
+	{
+		pkt[0] = 0;
+		pkt[1] = *data;
+ 8d8:	00a100a3          	sb	a0,1(sp)
+	else
+	{
+		pkt[0] = 0x40;
+		memcpy(&pkt[1], data, sz);
+	}
+	return ssd1306_i2c_send(SSD1306_I2C_ADDR, pkt, sz+1);
+ 8dc:	4589                	li	a1,2
+ 8de:	850a                	mv	a0,sp
+ 8e0:	d606                	sw	ra,44(sp)
+		pkt[0] = 0;
+ 8e2:	00010023          	sb	zero,0(sp)
+	return ssd1306_i2c_send(SSD1306_I2C_ADDR, pkt, sz+1);
+ 8e6:	3df1                	jal	7c2 <ssd1306_i2c_send.constprop.0>
+}
+ 8e8:	50b2                	lw	ra,44(sp)
+ 8ea:	6145                	addi	sp,sp,48
+ 8ec:	8082                	ret
+
+000008ee <memset>:
+ 8ee:	962a                	add	a2,a2,a0
+ 8f0:	87aa                	mv	a5,a0
+ 8f2:	00c79363          	bne	a5,a2,8f8 <memset+0xa>
+ 8f6:	8082                	ret
+ 8f8:	00b78023          	sb	a1,0(a5)
+ 8fc:	0785                	addi	a5,a5,1
+ 8fe:	bfd5                	j	8f2 <memset+0x4>
+
+00000900 <ssd1306_setbuf.constprop.0>:
+	memset(ssd1306_buffer, color ? 0xFF : 0x00, sizeof(ssd1306_buffer));
+ 900:	20000613          	li	a2,512
+ 904:	4581                	li	a1,0
+ 906:	c0418513          	addi	a0,gp,-1020 # 20000000 <ssd1306_buffer>
+ 90a:	b7d5                	j	8ee <memset>
+
+0000090c <memcpy>:
+ 90c:	4781                	li	a5,0
+ 90e:	00f61363          	bne	a2,a5,914 <memcpy+0x8>
+ 912:	8082                	ret
+ 914:	00f58733          	add	a4,a1,a5
+ 918:	00074683          	lbu	a3,0(a4)
+ 91c:	00f50733          	add	a4,a0,a5
+ 920:	0785                	addi	a5,a5,1
+ 922:	00d70023          	sb	a3,0(a4)
+ 926:	b7e5                	j	90e <memcpy+0x2>
+
+00000928 <ssd1306_refresh>:
+{
+ 928:	7179                	addi	sp,sp,-48
+	ssd1306_cmd(SSD1306_COLUMNADDR);
+ 92a:	02100513          	li	a0,33
+{
+ 92e:	d606                	sw	ra,44(sp)
+ 930:	d422                	sw	s0,40(sp)
+ 932:	d226                	sw	s1,36(sp)
+	ssd1306_cmd(SSD1306_COLUMNADDR);
+ 934:	374d                	jal	8d6 <ssd1306_cmd>
+	ssd1306_cmd(SSD1306_OFFSET);   // Column start address (0 = reset)
+ 936:	4501                	li	a0,0
+ 938:	3f79                	jal	8d6 <ssd1306_cmd>
+	ssd1306_cmd(SSD1306_OFFSET+SSD1306_W-1); // Column end address (127 = reset)
+ 93a:	07f00513          	li	a0,127
+ 93e:	3f61                	jal	8d6 <ssd1306_cmd>
+	ssd1306_cmd(SSD1306_PAGEADDR);
+ 940:	02200513          	li	a0,34
+ 944:	3f49                	jal	8d6 <ssd1306_cmd>
+	ssd1306_cmd(0); // Page start address (0 = reset)
+ 946:	4501                	li	a0,0
+ 948:	3779                	jal	8d6 <ssd1306_cmd>
+	ssd1306_cmd(7); // Page end address
+ 94a:	451d                	li	a0,7
+ 94c:	c0418413          	addi	s0,gp,-1020 # 20000000 <ssd1306_buffer>
+ 950:	3759                	jal	8d6 <ssd1306_cmd>
+    for(i=0;i<sizeof(ssd1306_buffer);i+=SSD1306_PSZ)
+ 952:	20040493          	addi	s1,s0,512
+		pkt[0] = 0x40;
+ 956:	04000793          	li	a5,64
+		memcpy(&pkt[1], data, sz);
+ 95a:	85a2                	mv	a1,s0
+ 95c:	02000613          	li	a2,32
+ 960:	00110513          	addi	a0,sp,1
+		pkt[0] = 0x40;
+ 964:	00f10023          	sb	a5,0(sp)
+		memcpy(&pkt[1], data, sz);
+ 968:	3755                	jal	90c <memcpy>
+	return ssd1306_i2c_send(SSD1306_I2C_ADDR, pkt, sz+1);
+ 96a:	02100593          	li	a1,33
+ 96e:	850a                	mv	a0,sp
+ 970:	02040413          	addi	s0,s0,32
+ 974:	35b9                	jal	7c2 <ssd1306_i2c_send.constprop.0>
+ 976:	fe9410e3          	bne	s0,s1,956 <ssd1306_refresh+0x2e>
+}
+ 97a:	50b2                	lw	ra,44(sp)
+ 97c:	5422                	lw	s0,40(sp)
+ 97e:	5492                	lw	s1,36(sp)
+ 980:	6145                	addi	sp,sp,48
+ 982:	8082                	ret
+
+00000984 <puts>:
+ 984:	1151                	addi	sp,sp,-12
+ 986:	c406                	sw	ra,8(sp)
+ 988:	c222                	sw	s0,4(sp)
+ 98a:	c026                	sw	s1,0(sp)
+ 98c:	84aa                	mv	s1,a0
+ 98e:	311d                	jal	5b4 <strlen>
+ 990:	842a                	mv	s0,a0
+ 992:	85aa                	mv	a1,a0
+ 994:	8526                	mv	a0,s1
+ 996:	348d                	jal	3f8 <_write.constprop.0>
+ 998:	6505                	lui	a0,0x1
+ 99a:	4585                	li	a1,1
+ 99c:	b9c50513          	addi	a0,a0,-1124 # b9c <main+0x18a>
+ 9a0:	3ca1                	jal	3f8 <_write.constprop.0>
+ 9a2:	40a2                	lw	ra,8(sp)
+ 9a4:	00140513          	addi	a0,s0,1
+ 9a8:	4412                	lw	s0,4(sp)
+ 9aa:	4482                	lw	s1,0(sp)
+ 9ac:	0131                	addi	sp,sp,12
+ 9ae:	8082                	ret
+
+000009b0 <SystemInit>:
+ 9b0:	400227b7          	lui	a5,0x40022
+ 9b4:	4705                	li	a4,1
+ 9b6:	c398                	sw	a4,0(a5)
+ 9b8:	400217b7          	lui	a5,0x40021
+ 9bc:	01080737          	lui	a4,0x1080
+ 9c0:	0007a223          	sw	zero,4(a5) # 40021004 <_eusrstack+0x20020804>
+ 9c4:	08170713          	addi	a4,a4,129 # 1080081 <i2c_oled_test.c.066c5661+0x107d7cc>
+ 9c8:	c398                	sw	a4,0(a5)
+ 9ca:	009f0737          	lui	a4,0x9f0
+ 9ce:	c798                	sw	a4,8(a5)
+ 9d0:	40021737          	lui	a4,0x40021
+ 9d4:	431c                	lw	a5,0(a4)
+ 9d6:	00679693          	slli	a3,a5,0x6
+ 9da:	fe06dde3          	bgez	a3,9d4 <SystemInit+0x24>
+ 9de:	435c                	lw	a5,4(a4)
+ 9e0:	400216b7          	lui	a3,0x40021
+ 9e4:	9bf1                	andi	a5,a5,-4
+ 9e6:	0027e793          	ori	a5,a5,2
+ 9ea:	c35c                	sw	a5,4(a4)
+ 9ec:	4721                	li	a4,8
+ 9ee:	42dc                	lw	a5,4(a3)
+ 9f0:	8bb1                	andi	a5,a5,12
+ 9f2:	fee79ee3          	bne	a5,a4,9ee <SystemInit+0x3e>
+ 9f6:	e00007b7          	lui	a5,0xe0000
+ 9fa:	0f878793          	addi	a5,a5,248 # e00000f8 <_eusrstack+0xbffff8f8>
+ 9fe:	0007a023          	sw	zero,0(a5)
+ a02:	e00007b7          	lui	a5,0xe0000
+ a06:	0f478793          	addi	a5,a5,244 # e00000f4 <_eusrstack+0xbffff8f4>
+ a0a:	08000713          	li	a4,128
+ a0e:	c398                	sw	a4,0(a5)
+ a10:	8082                	ret
+
+00000a12 <main>:
+void clear() {
+	ssd1306_setbuf(0);
+	ssd1306_refresh();
+}
+
+int main() {
+ a12:	1151                	addi	sp,sp,-12
+ a14:	c406                	sw	ra,8(sp)
+ a16:	c222                	sw	s0,4(sp)
+ a18:	c026                	sw	s1,0(sp)
+	SystemInit();
+ a1a:	3f59                	jal	9b0 <SystemInit>
+	Delay_Ms( 100 );
+ a1c:	00092537          	lui	a0,0x92
+ a20:	7c050513          	addi	a0,a0,1984 # 927c0 <i2c_oled_test.c.066c5661+0x8ff0b>
+ a24:	fd4ff0ef          	jal	1f8 <DelaySysTick>
+ * init I2C and GPIO
+ */
+uint8_t ssd1306_i2c_init(void)
+{
+	// Enable GPIOC and I2C
+	RCC->APB1PCENR |= RCC_APB1Periph_I2C1;
+ a28:	400217b7          	lui	a5,0x40021
+ a2c:	4fd8                	lw	a4,28(a5)
+ a2e:	002006b7          	lui	a3,0x200
+
+	ssd1306_setbuf(0);
+	
+	// initialize OLED
+#if !defined(SSD1306_CUSTOM_INIT_ARRAY) || !SSD1306_CUSTOM_INIT_ARRAY
+	uint8_t *cmd_list = (uint8_t *)ssd1306_init_array;
+ a32:	6405                	lui	s0,0x1
+ a34:	8f55                	or	a4,a4,a3
+ a36:	cfd8                	sw	a4,28(a5)
+	funPinMode( PB6, GPIO_CFGLR_OUT_10Mhz_AF_OD );
+	funPinMode( PB7, GPIO_CFGLR_OUT_10Mhz_AF_OD );
+#endif
+
+#else
+	RCC->APB2PCENR |= RCC_APB2Periph_GPIOC | RCC_APB2Periph_AFIO;
+ a38:	4f98                	lw	a4,24(a5)
+	// PC1 is SDA, 10MHz Output, alt func, open-drain
+	GPIOC->CFGLR &= ~(0xf<<(4*1));
+	GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_OD_AF)<<(4*1);
+	
+	// PC2 is SCL, 10MHz Output, alt func, open-drain
+	GPIOC->CFGLR &= ~(0xf<<(4*2));
+ a3a:	76fd                	lui	a3,0xfffff
+ a3c:	0ff68693          	addi	a3,a3,255 # fffff0ff <_eusrstack+0xdfffe8ff>
+	RCC->APB2PCENR |= RCC_APB2Periph_GPIOC | RCC_APB2Periph_AFIO;
+ a40:	01176713          	ori	a4,a4,17
+ a44:	cf98                	sw	a4,24(a5)
+	GPIOC->CFGLR &= ~(0xf<<(4*1));
+ a46:	400117b7          	lui	a5,0x40011
+ a4a:	4398                	lw	a4,0(a5)
+ a4c:	c8040413          	addi	s0,s0,-896 # c80 <ssd1306_init_array>
+ a50:	f0f77713          	andi	a4,a4,-241
+ a54:	c398                	sw	a4,0(a5)
+	GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_OD_AF)<<(4*1);
+ a56:	4398                	lw	a4,0(a5)
+ a58:	0d076713          	ori	a4,a4,208
+ a5c:	c398                	sw	a4,0(a5)
+	GPIOC->CFGLR &= ~(0xf<<(4*2));
+ a5e:	4398                	lw	a4,0(a5)
+ a60:	8f75                	and	a4,a4,a3
+ a62:	c398                	sw	a4,0(a5)
+	GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_OD_AF)<<(4*2);
+ a64:	4398                	lw	a4,0(a5)
+ a66:	6685                	lui	a3,0x1
+ a68:	d0068693          	addi	a3,a3,-768 # d00 <bomb_i_stripped+0x64>
+ a6c:	8f55                	or	a4,a4,a3
+ a6e:	c398                	sw	a4,0(a5)
+	GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_PP)<<(4*4);
+	GPIOC->BSHR = (1<<(16+4));
+#endif
+
+	// load I2C regs
+	ssd1306_i2c_setup();
+ a70:	85fff0ef          	jal	2ce <ssd1306_i2c_setup>
+	ssd1306_setbuf(0);
+ a74:	3571                	jal	900 <ssd1306_setbuf.constprop.0>
+	while(*cmd_list != SSD1306_TERMINATE_CMDS)
+ a76:	00044503          	lbu	a0,0(s0)
+ a7a:	0ff00793          	li	a5,255
+ a7e:	0cf51e63          	bne	a0,a5,b5a <main+0x148>
+	{
+		if(ssd1306_cmd(*cmd_list++))
+			return 1;
+	}
+	
+	ssd1306_refresh();	
+ a82:	355d                	jal	928 <ssd1306_refresh>
+	ssd1306_setbuf(0);
+ a84:	3db5                	jal	900 <ssd1306_setbuf.constprop.0>
+	ssd1306_refresh();
+ a86:	354d                	jal	928 <ssd1306_refresh>
+	}
+
+	clear();
+
+#ifdef SSD1306_BMP_LSB_FIRST
+		printf("\r\n<<<LSB FIRST>>>\r\n");
+ a88:	6505                	lui	a0,0x1
+ a8a:	ba050513          	addi	a0,a0,-1120 # ba0 <main+0x18e>
+ a8e:	3ddd                	jal	984 <puts>
+	printf("Testing... bomb image.\r\n");
+ a90:	6785                	lui	a5,0x1
+ a92:	bcc78513          	addi	a0,a5,-1076 # bcc <main+0x1ba>
+ a96:	35fd                	jal	984 <puts>
+	ssd1306_drawImage(0, 0, bomb_i_stripped, 32, 32, 0);
+ a98:	6605                	lui	a2,0x1
+ a9a:	02000713          	li	a4,32
+ a9e:	02000693          	li	a3,32
+ aa2:	c9c60613          	addi	a2,a2,-868 # c9c <bomb_i_stripped>
+ aa6:	4581                	li	a1,0
+ aa8:	4501                	li	a0,0
+ aaa:	879ff0ef          	jal	322 <ssd1306_drawImage.constprop.0>
+	ssd1306_refresh();
+ aae:	3dad                	jal	928 <ssd1306_refresh>
+	Delay_Ms(2000);
+ ab0:	00b72537          	lui	a0,0xb72
+ ab4:	b0050513          	addi	a0,a0,-1280 # b71b00 <i2c_oled_test.c.066c5661+0xb6f24b>
+ ab8:	f40ff0ef          	jal	1f8 <DelaySysTick>
+	printf("Testing... all pixels image.\r\n");
+ abc:	6505                	lui	a0,0x1
+ abe:	be450513          	addi	a0,a0,-1052 # be4 <main+0x1d2>
+ ac2:	35c9                	jal	984 <puts>
+	ssd1306_drawImage(0, 0, img_all_pix, ALL_PIX_W, ALL_PIX_H, 0);
+ ac4:	6605                	lui	a2,0x1
+ ac6:	02000713          	li	a4,32
+ aca:	08000693          	li	a3,128
+ ace:	d1c60613          	addi	a2,a2,-740 # d1c <img_all_pix>
+ ad2:	4581                	li	a1,0
+ ad4:	4501                	li	a0,0
+ ad6:	84dff0ef          	jal	322 <ssd1306_drawImage.constprop.0>
+	ssd1306_refresh();
+ ada:	35b9                	jal	928 <ssd1306_refresh>
+	Delay_Ms(2000);
+ adc:	00b72537          	lui	a0,0xb72
+ ae0:	b0050513          	addi	a0,a0,-1280 # b71b00 <i2c_oled_test.c.066c5661+0xb6f24b>
+ ae4:	f14ff0ef          	jal	1f8 <DelaySysTick>
+	printf("Testing... right image.\r\n");
+ ae8:	6505                	lui	a0,0x1
+ aea:	c0450513          	addi	a0,a0,-1020 # c04 <main+0x1f2>
+ aee:	3d59                	jal	984 <puts>
+	for (int x = 0; x < SSD1306_W; x++) {
+ af0:	4401                	li	s0,0
+		ssd1306_drawImage(x, (SSD1306_H + IMG_LR_H) / 2, img_right, IMG_LR_W, IMG_LR_H, 0);
+ af2:	6485                	lui	s1,0x1
+		ssd1306_setbuf(0);
+ af4:	3531                	jal	900 <ssd1306_setbuf.constprop.0>
+		ssd1306_drawImage(x, (SSD1306_H + IMG_LR_H) / 2, img_right, IMG_LR_W, IMG_LR_H, 0);
+ af6:	8522                	mv	a0,s0
+ af8:	4725                	li	a4,9
+ afa:	46c1                	li	a3,16
+ afc:	f1c48613          	addi	a2,s1,-228 # f1c <img_right>
+ b00:	45d1                	li	a1,20
+ b02:	821ff0ef          	jal	322 <ssd1306_drawImage.constprop.0>
+		ssd1306_refresh();
+ b06:	350d                	jal	928 <ssd1306_refresh>
+		Delay_Ms(10);
+ b08:	653d                	lui	a0,0xf
+ b0a:	a6050513          	addi	a0,a0,-1440 # ea60 <i2c_oled_test.c.066c5661+0xc1ab>
+ b0e:	eeaff0ef          	jal	1f8 <DelaySysTick>
+	for (int x = 0; x < SSD1306_W; x++) {
+ b12:	0405                	addi	s0,s0,1
+ b14:	08000793          	li	a5,128
+ b18:	fcf41ee3          	bne	s0,a5,af4 <main+0xe2>
+	printf("Testing... left image.\r\n");
+ b1c:	6505                	lui	a0,0x1
+ b1e:	c2050513          	addi	a0,a0,-992 # c20 <main+0x20e>
+ b22:	358d                	jal	984 <puts>
+		ssd1306_drawImage(x, (SSD1306_H + IMG_LR_H) / 2, img_left, IMG_LR_W, IMG_LR_H, 0);
+ b24:	6485                	lui	s1,0x1
+		ssd1306_setbuf(0);
+ b26:	3be9                	jal	900 <ssd1306_setbuf.constprop.0>
+		ssd1306_drawImage(x, (SSD1306_H + IMG_LR_H) / 2, img_left, IMG_LR_W, IMG_LR_H, 0);
+ b28:	8522                	mv	a0,s0
+ b2a:	4725                	li	a4,9
+ b2c:	46c1                	li	a3,16
+ b2e:	f3048613          	addi	a2,s1,-208 # f30 <img_left>
+ b32:	45d1                	li	a1,20
+ b34:	feeff0ef          	jal	322 <ssd1306_drawImage.constprop.0>
+		ssd1306_refresh();
+ b38:	3bc5                	jal	928 <ssd1306_refresh>
+		Delay_Ms(10);
+ b3a:	653d                	lui	a0,0xf
+ b3c:	a6050513          	addi	a0,a0,-1440 # ea60 <i2c_oled_test.c.066c5661+0xc1ab>
+	for (int x = SSD1306_W; x > 0; x--) {
+ b40:	147d                	addi	s0,s0,-1
+		Delay_Ms(10);
+ b42:	eb6ff0ef          	jal	1f8 <DelaySysTick>
+	for (int x = SSD1306_W; x > 0; x--) {
+ b46:	f065                	bnez	s0,b26 <main+0x114>
+	ssd1306_setbuf(0);
+ b48:	3b65                	jal	900 <ssd1306_setbuf.constprop.0>
+	ssd1306_refresh();
+ b4a:	3bf9                	jal	928 <ssd1306_refresh>
+		test_all_px();
+		test_right();
+		test_left();
+
+		clear();
+		Delay_Ms(2000);
+ b4c:	00b72537          	lui	a0,0xb72
+ b50:	b0050513          	addi	a0,a0,-1280 # b71b00 <i2c_oled_test.c.066c5661+0xb6f24b>
+ b54:	ea4ff0ef          	jal	1f8 <DelaySysTick>
+	while(1) {
+ b58:	bf25                	j	a90 <main+0x7e>
+		if(ssd1306_cmd(*cmd_list++))
+ b5a:	0405                	addi	s0,s0,1
+ b5c:	3bad                	jal	8d6 <ssd1306_cmd>
+ b5e:	f0050ce3          	beqz	a0,a76 <main+0x64>
+		printf("OLED init failed\r\n");
+ b62:	6505                	lui	a0,0x1
+ b64:	bb850513          	addi	a0,a0,-1096 # bb8 <main+0x1a6>
+ b68:	3d31                	jal	984 <puts>
+		while(1);
+ b6a:	a001                	j	b6a <main+0x158>
+ b6c:	31647373          	csrrci	t1,0x316,8
+ b70:	5f363033          	.insn	4, 0x5f363033
+ b74:	3269                	jal	4fe <handle_reset+0x16>
+ b76:	72655f63          	bge	a0,t1,12b4 <_data_lma+0x35c>
+ b7a:	6f72                	.insn	2, 0x6f72
+ b7c:	2072                	.insn	2, 0x2072
+ b7e:	202d                	jal	ba8 <main+0x196>
+ b80:	6974                	.insn	2, 0x6974
+ b82:	656d                	lui	a0,0x1b
+ b84:	2074756f          	jal	a0,4858a <i2c_oled_test.c.066c5661+0x45cd5>
+ b88:	74696177          	.insn	4, 0x74696177
+ b8c:	6e69                	lui	t3,0x1a
+ b8e:	6f662067          	.insn	4, 0x6f662067
+ b92:	2072                	.insn	2, 0x2072
+ b94:	7325                	lui	t1,0xfffe9
+ b96:	0d0a                	slli	s10,s10,0x2
+ b98:	0000                	unimp
+ b9a:	0000                	unimp
+ b9c:	000a                	c.slli	zero,0x2
+ b9e:	0000                	unimp
+ ba0:	0a0d                	addi	s4,s4,3
+ ba2:	3c3c                	.insn	2, 0x3c3c
+ ba4:	4c3c                	lw	a5,88(s0)
+ ba6:	46204253          	.insn	4, 0x46204253
+ baa:	5249                	li	tp,-14
+ bac:	3e3e5453          	.insn	4, 0x3e3e5453
+ bb0:	0d3e                	slli	s10,s10,0xf
+ bb2:	0000                	unimp
+ bb4:	0000                	unimp
+ bb6:	0000                	unimp
+ bb8:	44454c4f          	.insn	4, 0x44454c4f
+ bbc:	6920                	.insn	2, 0x6920
+ bbe:	696e                	.insn	2, 0x696e
+ bc0:	2074                	.insn	2, 0x2074
+ bc2:	6166                	.insn	2, 0x6166
+ bc4:	6c69                	lui	s8,0x1a
+ bc6:	6465                	lui	s0,0x19
+ bc8:	000d                	c.nop	3
+ bca:	0000                	unimp
+ bcc:	6554                	.insn	2, 0x6554
+ bce:	6e697473          	csrrci	s0,0x6e6,18
+ bd2:	2e2e2e67          	.insn	4, 0x2e2e2e67
+ bd6:	6220                	.insn	2, 0x6220
+ bd8:	20626d6f          	jal	s10,26dde <i2c_oled_test.c.066c5661+0x24529>
+ bdc:	6d69                	lui	s10,0x1a
+ bde:	6761                	lui	a4,0x18
+ be0:	2e65                	jal	f98 <_data_lma+0x40>
+ be2:	000d                	c.nop	3
+ be4:	6554                	.insn	2, 0x6554
+ be6:	6e697473          	csrrci	s0,0x6e6,18
+ bea:	2e2e2e67          	.insn	4, 0x2e2e2e67
+ bee:	6120                	.insn	2, 0x6120
+ bf0:	6c6c                	.insn	2, 0x6c6c
+ bf2:	7020                	.insn	2, 0x7020
+ bf4:	7869                	lui	a6,0xffffa
+ bf6:	6c65                	lui	s8,0x19
+ bf8:	6d692073          	csrs	0x6d6,s2
+ bfc:	6761                	lui	a4,0x18
+ bfe:	2e65                	jal	fb6 <_data_lma+0x5e>
+ c00:	000d                	c.nop	3
+ c02:	0000                	unimp
+ c04:	6554                	.insn	2, 0x6554
+ c06:	6e697473          	csrrci	s0,0x6e6,18
+ c0a:	2e2e2e67          	.insn	4, 0x2e2e2e67
+ c0e:	7220                	.insn	2, 0x7220
+ c10:	6769                	lui	a4,0x1a
+ c12:	7468                	.insn	2, 0x7468
+ c14:	6920                	.insn	2, 0x6920
+ c16:	616d                	addi	sp,sp,240
+ c18:	0d2e6567          	.insn	4, 0x0d2e6567
+ c1c:	0000                	unimp
+ c1e:	0000                	unimp
+ c20:	6554                	.insn	2, 0x6554
+ c22:	6e697473          	csrrci	s0,0x6e6,18
+ c26:	2e2e2e67          	.insn	4, 0x2e2e2e67
+ c2a:	6c20                	.insn	2, 0x6c20
+ c2c:	6665                	lui	a2,0x19
+ c2e:	2074                	.insn	2, 0x2074
+ c30:	6d69                	lui	s10,0x1a
+ c32:	6761                	lui	a4,0x18
+ c34:	2e65                	jal	fec <_data_lma+0x94>
+ c36:	000d                	c.nop	3
+ c38:	6f6e                	.insn	2, 0x6f6e
+ c3a:	2074                	.insn	2, 0x2074
+ c3c:	7562                	.insn	2, 0x7562
+ c3e:	00007973          	csrrci	s2,ustatus,0
+ c42:	0000                	unimp
+ c44:	616d                	addi	sp,sp,240
+ c46:	72657473          	csrrci	s0,mhpmevent6h,10
+ c4a:	6d20                	.insn	2, 0x6d20
+ c4c:	0065646f          	jal	s0,56c52 <i2c_oled_test.c.066c5661+0x5439d>
+ c50:	7274                	.insn	2, 0x7274
+ c52:	6e61                	lui	t3,0x18
+ c54:	74696d73          	csrrsi	s10,0x746,18
+ c58:	6d20                	.insn	2, 0x6d20
+ c5a:	0065646f          	jal	s0,56c60 <i2c_oled_test.c.066c5661+0x543ab>
+ c5e:	0000                	unimp
+ c60:	7874                	.insn	2, 0x7874
+ c62:	6520                	.insn	2, 0x6520
+ c64:	706d                	c.lui	zero,0xffffb
+ c66:	7974                	.insn	2, 0x7974
+ c68:	0000                	unimp
+ c6a:	0000                	unimp
+ c6c:	7274                	.insn	2, 0x7274
+ c6e:	6e61                	lui	t3,0x18
+ c70:	74696d73          	csrrsi	s10,0x746,18
+ c74:	6320                	.insn	2, 0x6320
+ c76:	6c706d6f          	jal	s10,7b3c <i2c_oled_test.c.066c5661+0x5287>
+ c7a:	7465                	lui	s0,0xffff9
+ c7c:	0065                	c.nop	25
+	...
+
+00000c80 <ssd1306_init_array>:
+ c80:	d5ae a880 d33f 4000 148d 0020 c8a1 22da     ....?..@.. ...."
+ c90:	8f81 f1d9 40db a6a4 ffaf 0000               .....@......
+
+00000c9c <bomb_i_stripped>:
+	...
+ cb0:	0000 0030 0000 0048 0000 0024 0000 0012     ..0...H...$.....
+ cc0:	0000 000a 0000 001f c000 007f f000 01ff     ................
+ cd0:	f800 03ff f800 03ff fc00 07ff fc00 07ff     ................
+ ce0:	ce00 0ff9 ce00 0ff9 ce00 0ff9 ce00 0ff9     ................
+ cf0:	ce00 0ff9 fc00 07ff fc00 07ff f800 03ff     ................
+ d00:	f800 03ff f000 01ff c800 0207 0400 0403     ................
+ d10:	fe00 07ff 0000 0000 0000 0000               ............
+
+00000d1c <img_all_pix>:
+ d1c:	ffff ffff ffff ffff ffff ffff ffff ffff     ................
+ d2c:	0001 0000 0000 8000 0001 0000 0000 8000     ................
+ d3c:	00dd 0000 0000 c000 0003 0000 0000 91f0     ................
+ d4c:	00d5 0000 0000 e000 0007 0000 0000 ab30     ..............0.
+ d5c:	00dd 0000 0000 f000 000f 0000 0000 93f0     ................
+ d6c:	03c1 0000 0000 f800 001f 0000 0000 81f0     ................
+ d7c:	03c1 0000 0000 fc00 003f 0000 0000 83b0     ........?.......
+ d8c:	0001 0000 0000 fe00 007f 0000 0000 8000     ................
+ d9c:	0001 0000 0000 ff00 00ff 0000 0000 8000     ................
+ dac:	0001 0000 0000 ff80 01ff 0000 0000 8000     ................
+ dbc:	0001 0000 0000 0000 0001 0000 0000 8000     ................
+ dcc:	0001 0000 0000 0000 0001 3c00 0000 8780     ...........<....
+ ddc:	07fd 0000 01ff 0000 0001 4200 0000 8fc0     ...........B....
+ dec:	0405 0000 01ff 0000 0001 8100 0000 9fe0     ................
+ dfc:	0405 0000 01ff 0000 0001 0080 0001 bff0     ................
+ e0c:	0405 0000 01ff 0000 0001 0080 0001 bff0     ................
+ e1c:	ffff ffff ffff ffff ffff ffff ffff ffff     ................
+ e2c:	07fd 0000 0101 0000 0001 ff80 0001 a010     ................
+ e3c:	07fd 0000 0101 0000 0001 ff00 0000 9020     .............. .
+ e4c:	07fd 0000 0101 0000 0001 7e00 0000 8840     ...........~..@.
+ e5c:	07fd 0000 01ff 8000 0002 3c00 0000 8780     ...........<....
+ e6c:	0001 0000 0000 4000 0005 0000 0000 8000     .......@........
+ e7c:	0001 0000 0000 a000 000a 0000 0000 8000     ................
+ e8c:	0001 0000 0000 5000 0015 0000 0000 8000     .......P........
+ e9c:	0001 0000 0000 a800 002a 0000 0000 8000     ........*.......
+ eac:	0001 0000 0000 5400 0055 0000 0000 8000     .......TU.......
+ ebc:	0001 0000 0000 aa00 00aa 0000 0000 8000     ................
+ ecc:	001d 0000 0000 5500 0155 0000 0000 9000     .......UU.......
+ edc:	001d 0000 0000 aa80 02aa 0000 0000 b800     ................
+ eec:	001d 0000 0000 0000 0001 0000 0000 9000     ................
+ efc:	0001 0000 0000 0000 0001 0000 0000 8000     ................
+ f0c:	ffff ffff ffff ffff ffff ffff ffff ffff     ................
+
+00000f1c <img_right>:
+ f1c:	0003 001f 01ff 0fff 7fff 0fff 01ff 001f     ................
+ f2c:	0003 0000                                   ....
+
+00000f30 <img_left>:
+ f30:	c000 f800 ff80 fff0 fffe fff0 ff80 f800     ................
+ f40:	c000 0000                                   ....
+
+00000f44 <errstr>:
+ f44:	0c38 0000 0c44 0000 0c50 0000 0c60 0000     8...D...P...`...
+ f54:	0c6c 0000                                   l...
