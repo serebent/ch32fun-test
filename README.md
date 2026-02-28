@@ -1,6 +1,6 @@
 # Test of ssd1306_drawImage()
 [Issue:249](https://github.com/cnlohr/ch32fun/issues/249) の対応。  
-[PR:000]()の確認をした。
+[PR:868](https://github.com/cnlohr/ch32fun/pull/868)の確認をした。
 
 ## テスト環境
 - CH32V003F4P6
